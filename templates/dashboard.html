@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Analytics - Energy Intelligence Platform{% endblock %}
+{% block breadcrumbs %}Dashboard Analytics{% endblock %}
+
+{% block content %}
+<!-- Switch Mode Toggle Bar -->
+<div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; margin-bottom: 24px;">
+    <div>
+        <h2 style="font-size: 18px; font-weight: 700;">Operational Analytics Mode</h2>
+        <p style="font-size: 12px; color: var(--text-secondary);">Toggle pipelines to evaluate metrics under target-leakage prevention standards.</p>
+    </div>
+    
+    <div style="display: flex; gap: 8px; background: rgba(0,0,0,0.15); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color);">
+        <button id="toggle-prod-dash" class="btn btn-secondary active" style="padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none;">
+            Production Mode (Leakage-Free)
+        </button>
+        <button id="toggle-acad-dash" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none;">
+            Academic Mode (Week 2 Comparison)
+        </button>
+    </div>
+</div>
+
+<!-- KPI Grid -->
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px;" class="kpi-grid">
+    <div class="glass-card kpi-container">
+        <span class="kpi-meta">Total Data Samples</span>
+        <span class="kpi-num" id="kpi-total-points">35,040</span>
+        <span class="kpi-trend" style="color: var(--success);"><i class="fa-solid fa-circle-check"></i> 100% Complete</span>
+    </div>
+    
+    <div class="glass-card kpi-container">
+        <span class="kpi-meta">Avg Usage</span>
+        <span class="kpi-num" id="kpi-avg-cons">27.38 kWh</span>
+        <span class="kpi-trend" style="color: var(--accent);"><i class="fa-solid fa-calculator"></i> Dataset Mean</span>
+    </div>
+    
+    <div class="glass-card kpi-container">
+        <span class="kpi-meta">Peak Load Hour</span>
+        <span class="kpi-num" id="kpi-peak-hour">10:00</span>
+        <span class="kpi-trend" style="color: var(--danger);"><i class="fa-solid fa-fire"></i> High Demand Shift</span>
+    </div>
+    
+    <div class="glass-card kpi-container">
+        <span class="kpi-meta">Standard Deviation</span>
+        <span class="kpi-num" id="kpi-std-dev">17.74 kWh</span>
+        <span class="kpi-trend" style="color: var(--warning);"><i class="fa-solid fa-chart-line"></i> Load Dispersion</span>
+    </div>
+</div>
+
+<!-- Target Leakage Alert Notice -->
+<div id="leakage-explanation-card" class="glass-card" style="border-left: 4px solid var(--success); background-color: var(--success-glow); margin-bottom: 24px;">
+    <h3 style="font-size: 14px; font-weight: 700; color: var(--success); margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-shield-halved"></i> Leakage Prevention Active (Production Mode)
+    </h3>
+    <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;">
+        The target leakage attribute <code>CO2(tCO2)</code> has been excluded from inputs. The models below are evaluated using only features available in real-world scenarios.
+    </p>
+</div>
+
+<!-- PCA Variance Charts Section -->
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px;" class="charts-grid">
+    <div class="glass-card">
+        <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 16px;">PCA Explained Variance (Scree Plot)</h3>
+        <div class="chart-box">
+            <canvas id="canvas-scree"></canvas>
+        </div>
+    </div>
+    
+    <div class="glass-card">
+        <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 16px;">Cumulative Explained Variance Curve</h3>
+        <div class="chart-box">
+            <canvas id="canvas-cumulative"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Additional EDA Analytics Charts -->
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; margin-bottom: 24px;" class="charts-grid">
+    <div class="glass-card">
+        <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 16px;">Average Energy Consumption by Hour of Day</h3>
+        <div class="chart-box">
+            <canvas id="canvas-hourly"></canvas>
+        </div>
+    </div>
+    
+    <div class="glass-card">
+        <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 16px;">Load Type Ratio</h3>
+        <div class="chart-box">
+            <canvas id="canvas-load-dist"></canvas>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 16px;">Radar: Weekly Profile</h3>
+        <div class="chart-box">
+            <canvas id="canvas-radar"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Model Performance Comparison Grid -->
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+        <h3 style="font-size: 16px; font-weight: 700;">Model Variants Performance Matrix</h3>
+        <span id="pca-cutoff-info" style="font-size: 11px; color: var(--text-tertiary);"></span>
+    </div>
+    
+    <div style="overflow-x: auto;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th style="text-align: left;">Model Configuration</th>
+                    <th>RMSE</th>
+                    <th>MAE</th>
+                    <th>R² Score</th>
+                    <th>Features</th>
+                    <th>PCA Components</th>
+                    <th>Avg Latency</th>
+                </tr>
+            </thead>
+            <tbody id="model-comparison-body">
+                <!-- Injected via javascript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

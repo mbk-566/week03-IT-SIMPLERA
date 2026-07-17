@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount logs and database directories to persist state on host machine
+      - ./logs:/app/logs
+      - ./database.db:/app/database.db
+    environment:
+      - DATABASE_URL=sqlite:////app/database.db
+      - DEBUG=False
+      - RATE_LIMIT_PER_MIN=60
+    restart: always

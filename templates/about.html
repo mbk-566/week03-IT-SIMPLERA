@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}About - Energy Intelligence AI Platform{% endblock %}
+{% block breadcrumbs %}Project About{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="margin-bottom: 24px;">
+    <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 12px;">Steel Industry Energy Telemetry Analytics Project</h2>
+    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
+        This platform represents the culmination of a rigorous ML refactoring assignment, transforming student sandbox notebooks into an enterprise-grade AI SaaS forecasting portal. Built with FastAPI, scikit-learn pipelines, and SQLite database tracking.
+    </p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" class="form-grid">
+    <!-- Target Leakage Section -->
+    <div class="glass-card">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--accent);">
+            <i class="fa-solid fa-triangle-exclamation"></i> Resolving Target Leakage
+        </h3>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">
+            In the baseline dataset, carbon emission <code>CO2(tCO2)</code> is computed linearly from active energy usage. Using carbon emissions to predict energy consumption creates target leakage, making the predictor useless in production where consumption is not yet known.
+        </p>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+            <strong>Solution:</strong> We implemented two pipelines. The <strong>Academic Pipeline</strong> retains CO₂ parameters to reproduce exact baseline metrics. The <strong>Production Pipeline</strong> completely drops CO₂ and trains solely on available, forward-looking features.
+        </p>
+    </div>
+
+    <!-- PCA Edge Optimization Section -->
+    <div class="glass-card">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--secondary);">
+            <i class="fa-solid fa-microchip"></i> Edge Optimization via PCA
+        </h3>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">
+            Deploying high-dimensional models on factory IoT sensors faces RAM/storage constraints. Standardizing features and applying PCA to a 95% variance cutoff shrinks feature dimensions from 18 to 10.
+        </p>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+            <strong>Benefit:</strong> Shrinks data frame memory footprints by <strong>44.4%</strong>, speeding up prediction transactions and reducing CPU loading times on microcontrollers while preserving high $R^2$ accuracy.
+        </p>
+    </div>
+</div>
+
+<div class="glass-card" style="margin-top: 24px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Assignment Checklist & Compliance</h3>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;" class="kpi-grid">
+        <div style="background: rgba(0,0,0,0.15); padding: 12px; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 18px; margin-bottom: 8px;"></i>
+            <h4 style="font-size: 12px; font-weight: 600;">Standard Scaling</h4>
+        </div>
+        <div style="background: rgba(0,0,0,0.15); padding: 12px; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 18px; margin-bottom: 8px;"></i>
+            <h4 style="font-size: 12px; font-weight: 600;">PCA Fit Transform</h4>
+        </div>
+        <div style="background: rgba(0,0,0,0.15); padding: 12px; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 18px; margin-bottom: 8px;"></i>
+            <h4 style="font-size: 12px; font-weight: 600;">Scree & Heatmaps</h4>
+        </div>
+        <div style="background: rgba(0,0,0,0.15); padding: 12px; border-radius: 8px; text-align: center; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 18px; margin-bottom: 8px;"></i>
+            <h4 style="font-size: 12px; font-weight: 600;">SQLite History log</h4>
+        </div>
+    </div>
+</div>
+{% endblock %}

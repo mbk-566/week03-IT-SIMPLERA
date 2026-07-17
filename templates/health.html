@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}System Health Status - Energy Intelligence Platform{% endblock %}
+{% block breadcrumbs %}System Health{% endblock %}
+
+{% block content %}
+<!-- Status Header Banner -->
+<div class="glass-card" style="border-left: 4px solid var(--success); background-color: var(--success-glow); display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; color: var(--success); font-size: 22px;">
+            <i class="fa-solid fa-square-check"></i>
+        </div>
+        <div>
+            <h2 style="font-size: 18px; font-weight: 700; color: var(--text-primary);">All Systems Operational</h2>
+            <p style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">Inference models and SQLite transactions database are online and healthy.</p>
+        </div>
+    </div>
+    
+    <span class="badge badge-success">Online</span>
+</div>
+
+<!-- CPU, Memory, Disk Gauges Grid -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px;" class="kpi-grid">
+    <div class="glass-card">
+        <h3 style="font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em;">CPU Utilization</h3>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800;" id="cpu-num">0%</span>
+            <i class="fa-solid fa-cpu" style="font-size: 20px; color: var(--primary);"></i>
+        </div>
+        <div style="width: 100%; height: 6px; background: rgba(0,0,0,0.15); border-radius: 4px; overflow: hidden;">
+            <div id="cpu-progress" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.5s ease-in-out;"></div>
+        </div>
+    </div>
+    
+    <div class="glass-card">
+        <h3 style="font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em;">Memory Utilization</h3>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800;" id="ram-num">0%</span>
+            <i class="fa-solid fa-memory" style="font-size: 20px; color: var(--secondary);"></i>
+        </div>
+        <div style="width: 100%; height: 6px; background: rgba(0,0,0,0.15); border-radius: 4px; overflow: hidden;">
+            <div id="ram-progress" style="width: 0%; height: 100%; background: var(--secondary); transition: width 0.5s ease-in-out;"></div>
+        </div>
+    </div>
+    
+    <div class="glass-card">
+        <h3 style="font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em;">Disk Space</h3>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800;" id="disk-num">0%</span>
+            <i class="fa-solid fa-hard-drive" style="font-size: 20px; color: var(--accent);"></i>
+        </div>
+        <div style="width: 100%; height: 6px; background: rgba(0,0,0,0.15); border-radius: 4px; overflow: hidden;">
+            <div id="disk-progress" style="width: 0%; height: 100%; background: var(--accent); transition: width 0.5s ease-in-out;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Database & Logs Download Panels -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" class="form-grid">
+    <!-- Service Status Checklist -->
+    <div class="glass-card">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">Core Dependency Checks</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(0,0,0,0.15); border-radius: 8px; border: 1px solid var(--border-color);">
+                <span style="font-weight: 500; font-size: 13.5px;"><i class="fa-solid fa-database" style="color: var(--accent); margin-right: 8px;"></i> SQLite Database Connection</span>
+                <span class="badge badge-success">Online</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(0,0,0,0.15); border-radius: 8px; border: 1px solid var(--border-color);">
+                <span style="font-weight: 500; font-size: 13.5px;"><i class="fa-solid fa-robot" style="color: var(--primary); margin-right: 8px;"></i> Production Model Cache (`models/`)</span>
+                <span class="badge badge-success">Loaded</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(0,0,0,0.15); border-radius: 8px; border: 1px solid var(--border-color);">
+                <span style="font-weight: 500; font-size: 13.5px;"><i class="fa-solid fa-shield-halved" style="color: var(--success); margin-right: 8px;"></i> Rate Limiter & XSS Middleware</span>
+                <span class="badge badge-success">Active</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs Downloader Panel -->
+    <div class="glass-card">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">Telemetry Log Downloader</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span>Application Runtime Log</span>
+                <a href="/api/system/logs/download/application.log" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px;">
+                    <i class="fa-solid fa-download"></i> download
+                </a>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span>API Router Traffic Log</span>
+                <a href="/api/system/logs/download/api.log" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px;">
+                    <i class="fa-solid fa-download"></i> download
+                </a>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span>Predictions Audit Log (JSON Lines)</span>
+                <a href="/api/system/logs/download/predictions.log" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px;">
+                    <i class="fa-solid fa-download"></i> download
+                </a>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+                <span>Server Errors Trace Log</span>
+                <a href="/api/system/logs/download/errors.log" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--danger); border-color: rgba(239, 68, 68, 0.2);">
+                    <i class="fa-solid fa-download"></i> download
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function updateHealthStats() {
+    try {
+        const res = await fetch("/api/system/status");
+        const data = await res.json();
+        
+        if (data.cpu) {
+            document.getElementById("cpu-num").textContent = `${data.cpu.percent}%`;
+            document.getElementById("cpu-progress").style.width = `${data.cpu.percent}%`;
+        }
+        if (data.memory) {
+            document.getElementById("ram-num").textContent = `${data.memory.percent}%`;
+            document.getElementById("ram-progress").style.width = `${data.memory.percent}%`;
+        }
+        if (data.disk) {
+            document.getElementById("disk-num").textContent = `${data.disk.percent}%`;
+            document.getElementById("disk-progress").style.width = `${data.disk.percent}%`;
+        }
+    } catch (err) {
+        console.error("Failed to fetch system resource metrics:", err);
+    }
+}
+
+// Initial pull and poll every 4 seconds
+updateHealthStats();
+setInterval(updateHealthStats, 4000);
+</script>
+{% endblock %}

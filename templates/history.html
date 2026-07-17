@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Logs Trail - Energy Intelligence Platform{% endblock %}
+{% block breadcrumbs %}Prediction History{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <h2 style="font-size: 20px; font-weight: 700;">Inference Transactions Log Audit</h2>
+            <p style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">Audits prediction requests logged in the SQLite database.</p>
+        </div>
+        
+        <div style="display: flex; gap: 8px;">
+            <a href="/api/predict/export/csv" class="btn btn-secondary">
+                <i class="fa-solid fa-file-csv"></i> Download Full CSV Database
+            </a>
+        </div>
+    </div>
+    
+    <div style="overflow-x: auto; margin-bottom: 20px;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th style="text-align: left;">Timestamp</th>
+                    <th>Model Pipeline</th>
+                    <th>Predicted kWh</th>
+                    <th>Inference Speed</th>
+                    <th>Client IP</th>
+                    <th>Details Report</th>
+                </tr>
+            </thead>
+            <tbody id="history-full-body">
+                <!-- Injected via javascript -->
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination Navigation Controls -->
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+        <span id="page-count-text" style="color: var(--text-secondary);">Showing page 1 of 1</span>
+        
+        <div style="display: flex; gap: 8px;">
+            <button id="btn-prev-page" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Previous</button>
+            <button id="btn-next-page" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Next</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentPage = 1;
+const limit = 15;
+
+async function loadHistoryPage(page) {
+    try {
+        const offset = (page - 1) * limit;
+        const res = await fetch(`/api/predict/history?offset=${offset}&limit=${limit}`);
+        const data = await res.json();
+        
+        const body = document.getElementById("history-full-body");
+        if (!body) return;
+        
+        body.innerHTML = "";
+        
+        if (data.records && data.records.length > 0) {
+            data.records.forEach(r => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td style="font-weight: 500;">${new Date(r.timestamp).toLocaleString()}</td>
+                    <td><span class="badge ${r.model_version === 'production' ? 'badge-success' : 'badge-warning'}">${r.model_version}</span></td>
+                    <td style="font-weight: 600; color: var(--accent);">${r.predicted_value.toFixed(4)} kWh</td>
+                    <td>${r.inference_time_ms.toFixed(3)} ms</td>
+                    <td><code>${r.client_ip || "127.0.0.1"}</code></td>
+                    <td>
+                        <a href="/api/predict/export/pdf/${r.id}" target="_blank" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">
+                            <i class="fa-solid fa-file-pdf"></i> View PDF
+                        </a>
+                    </td>
+                `;
+                body.appendChild(tr);
+            });
+            
+            // Calculate total pages
+            const totalRecords = data.total_count || data.records.length;
+            const totalPages = Math.ceil(totalRecords / limit) || 1;
+            document.getElementById("page-count-text").textContent = `Showing page ${page} of ${totalPages} (Total: ${totalRecords})`;
+            
+            document.getElementById("btn-prev-page").disabled = (page === 1);
+            document.getElementById("btn-next-page").disabled = (page === totalPages);
+        } else {
+            body.innerHTML = `
+                <tr>
+                    <td colspan="6" style="text-align: center; color: var(--text-tertiary);">No prediction audit trails found in database.</td>
+                </tr>
+            `;
+            document.getElementById("btn-prev-page").disabled = true;
+            document.getElementById("btn-next-page").disabled = true;
+        }
+    } catch (err) {
+        console.error("Loading paginated logs failed:", err);
+    }
+}
+
+document.getElementById("btn-prev-page").addEventListener("click", () => {
+    if (currentPage > 1) {
+        currentPage--;
+        loadHistoryPage(currentPage);
+    }
+});
+
+document.getElementById("btn-next-page").addEventListener("click", () => {
+    currentPage++;
+    loadHistoryPage(currentPage);
+});
+
+// Run initial fetch
+loadHistoryPage(currentPage);
+</script>
+{% endblock %}

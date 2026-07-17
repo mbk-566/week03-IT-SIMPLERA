@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Real-Time Energy Predictor - Energy Intelligence Platform{% endblock %}
+{% block breadcrumbs %}Predict Energy{% endblock %}
+
+{% block content %}
+<!-- Switch Mode Toggle Bar -->
+<div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; margin-bottom: 24px; flex-wrap: wrap; gap: 10px;">
+    <div>
+        <h2 style="font-size: 18px; font-weight: 700;">Inference Pipeline Mode</h2>
+        <p style="font-size: 12px; color: var(--text-secondary);">Select the model pipeline to use for generating real-time forecasts.</p>
+    </div>
+    
+    <div style="display: flex; gap: 8px; background: rgba(0,0,0,0.15); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color);">
+        <button id="toggle-prod-predict" class="btn btn-secondary active" style="padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none;">
+            Production Mode (Leakage-Free)
+        </button>
+        <button id="toggle-acad-predict" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none;">
+            Academic Mode (Leakage-Included)
+        </button>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" class="form-grid">
+    <!-- Sliders Input Panel -->
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="font-size: 16px; font-weight: 700;">Input Telemetry Parameters</h3>
+            <button id="btn-sample-data" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; border-radius: 6px;">
+                <i class="fa-solid fa-vial"></i> Sample Data
+            </button>
+        </div>
+        
+        <form id="inference-form" class="kpi-container" style="gap: 16px;">
+            <!-- Numerical Sliders -->
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between;">
+                    <label class="form-label">Lagging Current Reactive Power</label>
+                    <span id="lagging-reactive-val" style="font-size: 12px; font-weight: 600; color: var(--accent);">0.00 kVarh</span>
+                </div>
+                <input type="range" id="lagging-reactive" min="0" max="100" step="0.01" value="0" class="form-input" style="padding: 0;">
+            </div>
+
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between;">
+                    <label class="form-label">Leading Current Reactive Power</label>
+                    <span id="leading-reactive-val" style="font-size: 12px; font-weight: 600; color: var(--accent);">0.00 kVarh</span>
+                </div>
+                <input type="range" id="leading-reactive" min="0" max="100" step="0.01" value="0" class="form-input" style="padding: 0;">
+            </div>
+
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between;">
+                    <label class="form-label">Lagging Current Power Factor</label>
+                    <span id="lagging-pf-val" style="font-size: 12px; font-weight: 600; color: var(--accent);">0.00 %</span>
+                </div>
+                <input type="range" id="lagging-pf" min="0" max="100" step="0.01" value="0" class="form-input" style="padding: 0;">
+            </div>
+
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between;">
+                    <label class="form-label">Leading Current Power Factor</label>
+                    <span id="leading-pf-val" style="font-size: 12px; font-weight: 600; color: var(--accent);">0.00 %</span>
+                </div>
+                <input type="range" id="leading-pf" min="0" max="100" step="0.01" value="0" class="form-input" style="padding: 0;">
+            </div>
+
+            <div class="form-group" id="co2-field" style="opacity: 0.3;">
+                <div style="display: flex; justify-content: space-between;">
+                    <label class="form-label">CO2 Emissions (tCO2)</label>
+                    <span id="co2-val" style="font-size: 12px; font-weight: 600; color: var(--accent);">0.00 tCO2</span>
+                </div>
+                <input type="range" id="co2" min="0" max="10" step="0.001" value="0" disabled class="form-input" style="padding: 0;">
+            </div>
+
+            <!-- Time Input (Hours to NSM seconds) -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label">Clock Time</label>
+                    <input type="time" id="time-picker" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">NSM Output</label>
+                    <div id="nsm-display" style="padding: 10px; background: rgba(0,0,0,0.15); border: 1px solid var(--border-color); border-radius: 8px; text-align: center; font-weight: bold;">0 s</div>
+                    <input type="hidden" id="nsm" value="0">
+                </div>
+            </div>
+
+            <!-- Dropdown Selectors -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                <div class="form-group">
+                    <label class="form-label">Load Type</label>
+                    <select id="load-type" class="form-select">
+                        <option value="Light_Load">Light Load</option>
+                        <option value="Medium_Load">Medium Load</option>
+                        <option value="Maximum_Load">Maximum Load</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Day of Week</label>
+                    <select id="day-of-week" class="form-select">
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Week Status</label>
+                    <select id="week-status" class="form-select">
+                        <option value="Weekday">Weekday</option>
+                        <option value="Weekend">Weekend</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 10px;">
+                <button type="submit" class="btn btn-primary" style="flex-grow: 1;">
+                    <span class="spinner" style="display: none; margin-right: 8px;"></span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Prediction
+                </button>
+                <button type="button" id="btn-reset-form" class="btn btn-secondary">
+                    Reset
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Inference Outputs and History -->
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <!-- Live Prediction Output Card -->
+        <div id="pred-output-card" class="glass-card" style="display: none; background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%); border-color: rgba(16, 185, 129, 0.2);">
+            <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 16px; color: var(--success);">
+                <i class="fa-solid fa-circle-check"></i> Prediction Output
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center;">
+                <div>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Forecasted Usage</span>
+                    <h2 id="pred-usage-display" style="font-size: 24px; font-weight: 800; color: var(--text-primary); margin-top: 6px;">0.00 kWh</h2>
+                </div>
+                <div>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Inference Speed</span>
+                    <h2 id="pred-latency-display" style="font-size: 24px; font-weight: 800; color: var(--accent); margin-top: 6px;">0.00 ms</h2>
+                </div>
+                <div>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Confidence Level</span>
+                    <h2 id="pred-confidence-display" style="font-size: 24px; font-weight: 800; color: var(--success); margin-top: 6px;">98.4%</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Log table -->
+        <div class="glass-card" style="flex-grow: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <h3 style="font-size: 15px; font-weight: 700;">Recent Prediction Logs</h3>
+                <div style="display: flex; gap: 8px;">
+                    <a href="/api/predict/export/csv" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px;">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </a>
+                    <button id="btn-clear-history" class="btn btn-secondary" style="padding: 6px 12px; font-size: 11px; color: var(--danger); border-color: rgba(239, 68, 68, 0.2);">
+                        <i class="fa-solid fa-trash-can"></i> Clear DB
+                    </button>
+                </div>
+            </div>
+            
+            <div style="overflow-y: auto; max-height: 380px;">
+                <table class="custom-table" style="font-size: 12.5px;">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left;">Timestamp</th>
+                            <th>Pipeline</th>
+                            <th>Prediction</th>
+                            <th>Speed</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <!-- Injected via javascript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/predict.js"></script>
+{% endblock %}

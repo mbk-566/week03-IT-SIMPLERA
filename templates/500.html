@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}500 - Server Error - Energy Intelligence Platform{% endblock %}
+{% block breadcrumbs %}Internal Server Error{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="text-align: center; padding: 80px 40px; margin-bottom: 24px;">
+    <div style="font-size: 60px; color: var(--danger); margin-bottom: 24px;">
+        <i class="fa-solid fa-radiation"></i>
+    </div>
+    
+    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 12px;">500 - Internal Server Error</h1>
+    <p style="font-size: 15px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 30px; line-height: 1.6;">
+        The backend engine encountered an unexpected runtime exception. Details have been logged to <code>logs/errors.log</code>. Please try again.
+    </p>
+    
+    <a href="/" class="btn btn-primary"><i class="fa-solid fa-house"></i> Return Home Overview</a>
+</div>
+{% endblock %}

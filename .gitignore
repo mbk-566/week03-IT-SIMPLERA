@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caching directories
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+# Platform Databases & Telemetry Logs
+database.db
+logs/
+*.log
+
+# Python Environments
+venv/
+.venv/
+env/
+dist/
+build/
+*.egg-info/

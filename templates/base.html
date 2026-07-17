@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Enterprise Energy AI Platform{% endblock %}</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons & Chart.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Base Stylesheet -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Shell Drawer -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="logo-text">Energy Intel <span style="color: var(--accent);">AI</span></div>
+            </div>
+            
+            <nav style="flex-grow: 1;">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="/"><i class="fa-solid fa-house"></i> Home Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/predict"><i class="fa-solid fa-wand-magic-sparkles"></i> Predict Energy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/analytics"><i class="fa-solid fa-magnifying-glass-chart"></i> PCA Analytics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/history"><i class="fa-solid fa-clock-rotate-left"></i> Prediction History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/health"><i class="fa-solid fa-heart-pulse"></i> System Health</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/about"><i class="fa-solid fa-circle-info"></i> Project About</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div style="border-top: 1px solid var(--border-color); padding-top: 16px; font-size: 11px; color: var(--text-tertiary);">
+                <span>Version 1.0.0 (Production)</span>
+            </div>
+        </aside>
+
+        <!-- Right Side Main Wrapper -->
+        <div class="main-wrapper">
+            <!-- Sticky Header Topbar -->
+            <header class="header">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="menu-toggle-btn" id="btn-menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <span style="font-size: 13px; font-weight: 500; color: var(--text-secondary);">
+                        {% block breadcrumbs %}Home Overview{% endblock %}
+                    </span>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <!-- Engine Online Badge -->
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="status-indicator-badge"></span>
+                        <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">API Engine Active</span>
+                    </div>
+                    
+                    <!-- Theme Toggle Controller -->
+                    <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px 12px; border-radius: 8px;">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Injected Body Context -->
+            <main class="content-body animate-fade-in">
+                {% block content %}{% endblock %}
+            </main>
+            
+            <!-- SaaS Standard Footer -->
+            <footer style="padding: 24px 40px; border-top: 1px solid var(--border-color); background-color: var(--bg-sidebar); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-secondary);">
+                <div>&copy; 2026 Enterprise Energy Intelligence Platform. All rights reserved.</div>
+                <div style="display: flex; gap: 16px;">
+                    <a href="/about" style="color: var(--text-secondary); text-decoration: none;">About</a>
+                    <a href="/health" style="color: var(--text-secondary); text-decoration: none;">System Status</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- Core Scripts -->
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/main.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Enterprise Energy AI Platform - Home Overview{% endblock %}
+{% block breadcrumbs %}Home Overview{% endblock %}
+
+{% block content %}
+<!-- Hero Section Banner -->
+<div class="glass-card" style="padding: 60px 40px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(124, 58, 237, 0.1) 100%); border-color: rgba(37, 99, 235, 0.2); text-align: center; position: relative; overflow: hidden; margin-bottom: 40px;">
+    <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%); top: -100px; right: -50px; pointer-events: none;"></div>
+    <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, var(--secondary-glow) 0%, transparent 70%); bottom: -100px; left: -50px; pointer-events: none;"></div>
+    
+    <div class="animate-float" style="font-size: 40px; color: var(--accent); margin-bottom: 20px;">
+        <i class="fa-solid fa-chart-pie"></i>
+    </div>
+    
+    <h1 style="font-size: 38px; font-weight: 800; margin-bottom: 16px; line-height: 1.2;">
+        Steel Industry Energy Intelligence <span style="background: linear-gradient(135deg, var(--accent), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Forecasting Engine</span>
+    </h1>
+    
+    <p style="font-size: 16px; color: var(--text-secondary); max-width: 700px; margin: 0 auto 30px; line-height: 1.6;">
+        An enterprise-grade SaaS machine learning analytics platform. Forecast plant energy usage in real-time, audit predictions telemetry, and optimize operational load efficiency through Principal Component Analysis.
+    </p>
+    
+    <div style="display: flex; justify-content: center; gap: 16px;">
+        <a href="/dashboard" class="btn btn-primary"><i class="fa-solid fa-gauge"></i> Explore Dashboard</a>
+        <a href="/predict" class="btn btn-secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> Predict Usage</a>
+    </div>
+</div>
+
+<!-- Project Overview and Badges -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px;" class="kpi-grid">
+    <div class="glass-card">
+        <div style="font-size: 24px; color: var(--primary); margin-bottom: 16px;">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 style="margin-bottom: 10px; font-size: 16px;">Zero Target Leakage</h3>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+            Our Production Pipeline drops carbon emissions `CO2(tCO2)` completely from training, ensuring robust real-world forecasting without proxy cheating.
+        </p>
+    </div>
+    
+    <div class="glass-card">
+        <div style="font-size: 24px; color: var(--secondary); margin-bottom: 16px;">
+            <i class="fa-solid fa-compress"></i>
+        </div>
+        <h3 style="margin-bottom: 10px; font-size: 16px;">44% Input Compression</h3>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+            Uses a 10-Component PCA Transformer to shrink raw feature dimensions to the 95% Explained Variance threshold, optimizing edge database storage.
+        </p>
+    </div>
+    
+    <div class="glass-card">
+        <div style="font-size: 24px; color: var(--accent); margin-bottom: 16px;">
+            <i class="fa-solid fa-database"></i>
+        </div>
+        <h3 style="margin-bottom: 10px; font-size: 16px;">Telemetry Logging</h3>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+            Every single-row prediction request tracks inference speed latencies and outputs, logging audits to SQLite database tables.
+        </p>
+    </div>
+</div>
+
+<!-- Core Tech Stack Sections -->
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;" class="form-grid">
+    <div class="glass-card">
+        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-diagram-project" style="color: var(--primary);"></i> ML Pipeline & Preprocessing Architecture
+        </h2>
+        
+        <!-- Interactive pipeline schematic representation -->
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.15); padding: 14px; border-radius: 8px; border: 1px solid var(--border-color);">
+                <div style="width: 32px; height: 32px; border-radius: 6px; background: var(--primary-glow); display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: bold; font-size: 12px;">1</div>
+                <div>
+                    <h4 style="font-size: 13px; font-weight: 600;">Custom Encoding (SteelDataEncoder)</h4>
+                    <p style="font-size: 11px; color: var(--text-secondary);">One-hot encodes Load_Type, Day_of_week, and WeekStatus without dataset value leakage.</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.15); padding: 14px; border-radius: 8px; border: 1px solid var(--border-color);">
+                <div style="width: 32px; height: 32px; border-radius: 6px; background: var(--secondary-glow); display: flex; align-items: center; justify-content: center; color: var(--secondary); font-weight: bold; font-size: 12px;">2</div>
+                <div>
+                    <h4 style="font-size: 13px; font-weight: 600;">Standard Scaling (StandardScaler)</h4>
+                    <p style="font-size: 11px; color: var(--text-secondary);">Normalizes numerical reactive powers and pf ratios to zero mean and unit variance.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.15); padding: 14px; border-radius: 8px; border: 1px solid var(--border-color);">
+                <div style="width: 32px; height: 32px; border-radius: 6px; background: rgba(6, 182, 212, 0.15); display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: bold; font-size: 12px;">3</div>
+                <div>
+                    <h4 style="font-size: 13px; font-weight: 600;">Dimensionality Reduction (PCA)</h4>
+                    <p style="font-size: 11px; color: var(--text-secondary);">Projects scaled dimensions onto 10 orthogonal principal vectors representing 95% variance.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.15); padding: 14px; border-radius: 8px; border: 1px solid var(--border-color);">
+                <div style="width: 32px; height: 32px; border-radius: 6px; background: var(--success-glow); display: flex; align-items: center; justify-content: center; color: var(--success); font-weight: bold; font-size: 12px;">4</div>
+                <div>
+                    <h4 style="font-size: 13px; font-weight: 600;">Random Forest Regressor</h4>
+                    <p style="font-size: 11px; color: var(--text-secondary);">Ensemble regressor predicts final electricity consumption (kWh) with high accuracy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="glass-card">
+        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 20px;">Developer Information</h2>
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 13px;">
+            <div>
+                <span style="font-weight: 600; color: var(--text-secondary);">Core Architect:</span>
+                <p style="margin-top: 4px; font-weight: 500;">Distinguished AI Lead</p>
+            </div>
+            <div>
+                <span style="font-weight: 600; color: var(--text-secondary);">Course Module:</span>
+                <p style="margin-top: 4px; font-weight: 500;">IT Simplera ML Project</p>
+            </div>
+            <div>
+                <span style="font-weight: 600; color: var(--text-secondary);">Execution Mode:</span>
+                <span class="badge badge-success" style="margin-top: 4px;">Uvicorn Reload Active</span>
+            </div>
+            <div style="margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                <p style="font-size: 12px; color: var(--text-tertiary); line-height: 1.4;">
+                    Built and optimized using a dual-pipeline standard (Academic for reproduction metrics, Production for target-leakage prevention).
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,215 @@
+{
+    "academic": {
+        "num_features": 18,
+        "features": [
+            "Lagging_Current_Reactive.Power_kVarh",
+            "Leading_Current_Reactive_Power_kVarh",
+            "CO2(tCO2)",
+            "Lagging_Current_Power_Factor",
+            "Leading_Current_Power_Factor",
+            "NSM",
+            "Load_Type_Light_Load",
+            "Load_Type_Medium_Load",
+            "Load_Type_Maximum_Load",
+            "Day_of_week_Monday",
+            "Day_of_week_Tuesday",
+            "Day_of_week_Wednesday",
+            "Day_of_week_Thursday",
+            "Day_of_week_Friday",
+            "Day_of_week_Saturday",
+            "Day_of_week_Sunday",
+            "WeekStatus_Weekday",
+            "WeekStatus_Weekend"
+        ],
+        "n_95_components": 10,
+        "explained_variance": [
+            0.23674450912225303,
+            0.18534040081479727,
+            0.11549388078831643,
+            0.06752001200577538,
+            0.06499531655895217,
+            0.06483891513235954,
+            0.06480126757878812,
+            0.06471446380140797,
+            0.05623996418180729,
+            0.03601211563615495,
+            0.02270361580546404,
+            0.014735266542069171,
+            0.0034977171966989865,
+            0.002362554835155428,
+            5.692483100275817e-17,
+            3.586695983847636e-17,
+            2.2246433117687466e-18,
+            0.0
+        ],
+        "cumulative_variance": [
+            0.23674450912225303,
+            0.4220849099370503,
+            0.5375787907253667,
+            0.6050988027311421,
+            0.6700941192900943,
+            0.7349330344224538,
+            0.799734302001242,
+            0.86444876580265,
+            0.9206887299844573,
+            0.9567008456206122,
+            0.9794044614260762,
+            0.9941397279681453,
+            0.9976374451648443,
+            0.9999999999999998,
+            0.9999999999999999,
+            0.9999999999999999,
+            0.9999999999999999,
+            0.9999999999999999
+        ],
+        "top_contributors": {
+            "PC1": [
+                {
+                    "feature": "WeekStatus_Weekend",
+                    "loading": 0.40446276535339953
+                },
+                {
+                    "feature": "WeekStatus_Weekday",
+                    "loading": -0.4044627653533995
+                },
+                {
+                    "feature": "CO2(tCO2)",
+                    "loading": -0.347303123979633
+                },
+                {
+                    "feature": "Lagging_Current_Reactive.Power_kVarh",
+                    "loading": -0.34259583434569585
+                },
+                {
+                    "feature": "Day_of_week_Sunday",
+                    "loading": 0.29267548256647435
+                }
+            ],
+            "PC2": [
+                {
+                    "feature": "Lagging_Current_Power_Factor",
+                    "loading": 0.4757475421161236
+                },
+                {
+                    "feature": "NSM",
+                    "loading": 0.429182333561668
+                },
+                {
+                    "feature": "Load_Type_Light_Load",
+                    "loading": -0.4082948146274097
+                },
+                {
+                    "feature": "Leading_Current_Reactive_Power_kVarh",
+                    "loading": 0.35873729106918206
+                },
+                {
+                    "feature": "Load_Type_Medium_Load",
+                    "loading": 0.34270560514351617
+                }
+            ],
+            "PC3": [
+                {
+                    "feature": "Load_Type_Maximum_Load",
+                    "loading": 0.37858255231212135
+                },
+                {
+                    "feature": "WeekStatus_Weekend",
+                    "loading": 0.3597964674523932
+                },
+                {
+                    "feature": "WeekStatus_Weekday",
+                    "loading": -0.35979646745239313
+                },
+                {
+                    "feature": "CO2(tCO2)",
+                    "loading": 0.3450898559710075
+                },
+                {
+                    "feature": "Lagging_Current_Reactive.Power_kVarh",
+                    "loading": 0.33164564162325344
+                }
+            ]
+        },
+        "models": {
+            "original": {
+                "rmse": 1.1446008515733286,
+                "mae": 0.41266552976439363,
+                "mape": 1.9541731742047264,
+                "r2": 0.9988474660294294,
+                "features_count": 18,
+                "pca_components": 0,
+                "inference_speed_ms": 0.051
+            },
+            "pca_3": {
+                "rmse": 4.698502199249671,
+                "mae": 2.2815524008010684,
+                "mape": 9.616728420503073,
+                "r2": 0.9805793181129396,
+                "features_count": 18,
+                "pca_components": 3,
+                "inference_speed_ms": 0.27274054615464927
+            },
+            "pca_95": {
+                "rmse": 2.853167966098154,
+                "mae": 1.4476415769506878,
+                "mape": 8.02552322562538,
+                "r2": 0.9928385612105461,
+                "features_count": 18,
+                "pca_components": 10,
+                "inference_speed_ms": 0.3784337000215435
+            }
+        }
+    },
+    "production": {
+        "num_features": 17,
+        "features": [
+            "Lagging_Current_Reactive.Power_kVarh",
+            "Leading_Current_Reactive_Power_kVarh",
+            "Lagging_Current_Power_Factor",
+            "Leading_Current_Power_Factor",
+            "NSM",
+            "Load_Type_Light_Load",
+            "Load_Type_Medium_Load",
+            "Load_Type_Maximum_Load",
+            "Day_of_week_Monday",
+            "Day_of_week_Tuesday",
+            "Day_of_week_Wednesday",
+            "Day_of_week_Thursday",
+            "Day_of_week_Friday",
+            "Day_of_week_Saturday",
+            "Day_of_week_Sunday",
+            "WeekStatus_Weekday",
+            "WeekStatus_Weekend"
+        ],
+        "n_95_components": 10,
+        "models": {
+            "original": {
+                "rmse": 0.7212683873846009,
+                "mae": 0.250817789224127,
+                "mape": 0.9953008602226363,
+                "r2": 0.9995423437462779,
+                "features_count": 17,
+                "pca_components": 0,
+                "inference_speed_ms": 0.045
+            },
+            "pca_3": {
+                "rmse": 8.223729517364719,
+                "mae": 3.9346922895933703,
+                "mape": 16.77715394672874,
+                "r2": 0.940504620235061,
+                "features_count": 17,
+                "pca_components": 3,
+                "inference_speed_ms": 0.6649199550010297
+            },
+            "pca_95": {
+                "rmse": 4.009983183145354,
+                "mae": 1.8650389364837814,
+                "mape": 9.220167527873873,
+                "r2": 0.9858540959437715,
+                "features_count": 17,
+                "pca_components": 10,
+                "inference_speed_ms": 0.3499137620403342
+            }
+        }
+    }
+}

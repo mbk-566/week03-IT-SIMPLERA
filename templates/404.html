@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Not Found - Energy Intelligence Platform{% endblock %}
+{% block breadcrumbs %}Page Not Found{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="text-align: center; padding: 80px 40px; margin-bottom: 24px;">
+    <div style="font-size: 60px; color: var(--warning); margin-bottom: 24px;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    
+    <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 12px;">404 - Page Not Found</h1>
+    <p style="font-size: 15px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 30px; line-height: 1.6;">
+        The resource you are looking for does not exist or has been relocated. Check the URL path or click below to return home.
+    </p>
+    
+    <a href="/" class="btn btn-primary"><i class="fa-solid fa-house"></i> Return Home Overview</a>
+</div>
+{% endblock %}
